@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 
 const API = process.env.REACT_APP_API;
 
@@ -11,7 +11,7 @@ function App() {
   const login = async () => {
     const res = await fetch(`${API}/login`, {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username: "test", password: "123" }),
     });
 
@@ -24,10 +24,11 @@ function App() {
   const logout = () => {
     localStorage.removeItem("token");
     setToken(null);
+    setItems([]);
   };
 
-  // 📥 LOAD ITEMS
-  const load = async () => {
+  // 📥 LOAD ITEMS (fixed with useCallback)
+  const load = useCallback(async () => {
     if (!token) return;
 
     const res = await fetch(`${API}/items`, {
@@ -38,11 +39,11 @@ function App() {
 
     const data = await res.json();
     setItems(data);
-  };
+  }, [token]);
 
   useEffect(() => {
     load();
-  }, [token]);
+  }, [load]);
 
   // ➕ ADD ITEM
   const addItem = async () => {
