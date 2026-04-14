@@ -1,0 +1,134 @@
+/* Layout chung cho Footer Mama Love */
+.ml-footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left; /* Đảm bảo nội dung bên trong căn trái */
+}
+
+.ml-footer-bg {
+  background-color: #b7dfe2;
+}
+
+/* Padding phản hồi theo màn hình */
+.ml-footer-padding {
+  padding: 60px 100px;
+}
+
+@media (max-width: 1500px) {
+  .ml-footer-padding { padding: 50px 60px; }
+}
+
+@media (max-width: 1024px) {
+  .ml-footer-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .ml-footer-padding { padding: 40px 20px; }
+}
+
+/* Cột 1: Copyright */
+.ml-copyright {
+  flex: 1;
+  max-width: 450px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4a4a4a;
+}
+
+.ml-credit a {
+  margin-right: 15px;
+  text-decoration: underline;
+  color: #666;
+}
+
+.ml-social {
+  margin-top: 20px;
+  display: flex;
+  gap: 15px;
+  font-weight: bold;
+}
+
+/* Cột 2: Links */
+.ml-foot-links {
+  flex: 0 0 20%;
+}
+
+.ml-small-caps {
+  display: block;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #333;
+  text-transform: uppercase;
+}
+
+.ml-footer-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ml-footer-nav li {
+  margin-bottom: 10px;
+}
+
+.ml-footer-nav a {
+  text-decoration: none;
+  color: #4a4a4a;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.ml-footer-nav a:hover {
+  color: #fff;
+}
+
+/* Cột 3: CTA Card */
+.ml-hks-cta {
+  flex: 0 0 320px;
+  padding: 40px 30px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.ml-light-bg {
+  background-color: #f8f9fa;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.ml-hks-cta h4 {
+  font-size: 22px;
+  font-family: serif;
+  margin: 15px 0;
+  color: #333;
+}
+
+.ml-hks-cta p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.ml-button-sm {
+  display: inline-block;
+  background-color: #badfe2;
+  padding: 12px 25px;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  margin-top: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background 0.3s;
+}
+
+.ml-button-sm:hover {
+  background-color: #a5d1d4;
+}
+
+.ml-stars-icon {
+  margin: 0 auto;
+  width: 60px;
+}
