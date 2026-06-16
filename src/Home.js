@@ -136,8 +136,8 @@ const App = () => {
             
             {/* Tiêu đề phần */}
             <div className="flex flex-col items-center mb-12">
-              <h3 className="font-bold text-slate-400 text-sm tracking-[0.2em] uppercase">
-                Smart Widgets
+              <h3 className="text-2xl md:text-3xl font-bold text-[#444444] uppercase tracking-widest text-center">
+                SMART WIDGETS - CÔNG CỤ TIỆN ÍCH CHO MẸ VÀ BÉ
               </h3>
               <div className="h-1 w-12 bg-[#badfe2] mt-2 rounded-full"></div>
             </div>
@@ -149,25 +149,29 @@ const App = () => {
                   label: 'Tính Ngày Dự Sinh', 
                   desc: 'Công cụ thông minh giúp mẹ dự đoán ngày chào đời của bé.',
                   icon: IMAGES.ICON_TINH_NGAY_DU_SINH, 
-                  btnColor: 'bg-[#d67b78]' // Màu đỏ nhạt theo ảnh mẫu
+                  btnColor: 'bg-[#d67b78]',// Màu đỏ nhạt theo ảnh mẫu
+                  path: '/tinh-ngay-du-sinh' 
                 },
                 { 
                   label: 'Tính Lượng Sữa', 
                   desc: 'Tính toán lượng sữa phù hợp theo cân nặng và độ tuổi của bé.',
                   icon: IMAGES.ICON_TINH_LUONG_SUA, 
-                  btnColor: 'bg-[#89acc1]' // Màu xanh dương nhạt
+                  btnColor: 'bg-[#89acc1]', // Màu xanh dương nhạt
+                  path: '/tinh-luong-sua'
                 },
                 { 
                   label: 'Thông Số Thai Nhi', 
                   desc: 'Theo dõi sự phát triển chiều dài và cân nặng của thai nhi.',
                   icon: IMAGES.ICON_THONGSO_THAI_NHI, 
-                  btnColor: 'bg-[#d18b7c]' // Màu cam đất nhạt
+                  btnColor: 'bg-[#d18b7c]',  // Màu cam đất nhạt
+                  path: '/thong-so-thai-nhi'
                 },
                 { 
                   label: 'Thông Số Của Bé', 
                   desc: 'Kiểm tra các chỉ số phát triển chuẩn của bé yêu.',
                   icon: IMAGES.ICON_THONGSO_CUA_BE, 
-                  btnColor: 'bg-[#98b0c8]' // Màu xanh xám
+                  btnColor: 'bg-[#98b0c8]', // Màu xanh xám
+                  path: '/thong-so-cua-be'
                 },
               ].map((item, idx) => (
                 <div 
@@ -194,9 +198,12 @@ const App = () => {
                   </p>
                   
                   {/* Nút bấm bo tròn theo ảnh mẫu */}
-                  <button className={`${item.btnColor} text-white px-10 py-2.5 rounded-full font-bold text-sm hover:opacity-90 transition-opacity shadow-md`}>
+                  <Link 
+                    to={item.path} 
+                    className={`${item.btnColor} text-white px-10 py-2.5 rounded-full font-bold text-sm hover:opacity-90 transition-opacity shadow-md text-center block`}
+                  >
                     Dùng Ngay
-                  </button>
+                  </Link>
                 </div>
               ))}
             </div>
@@ -387,7 +394,7 @@ const App = () => {
              - Nếu là số chẵn: Dùng màu xanh Teal ('bg-teal-500 hover:bg-teal-600')
              - Nếu là số lẻ: Dùng màu cam hồng ('bg-[#e08272] hover:bg-[#d07161]') đồng bộ với nút Xem thêm.
              - Bo góc nút tròn hơn: Đổi từ 'rounded-full' thành dạng vuông bo góc nhẹ nếu thích, nhưng 'rounded-full' hiện tại là tròn nhất rồi. */}
-          <span className={`block text-center uppercase w-full mt-4 py-2 rounded-full text-xs font-medium text-white transition ${
+          <span className={`block text-center uppercase w-full mt-4 py-2 rounded-full font-bold text-base text-white transition ${
             index % 2 === 0 
               ? 'bg-teal-500 hover:bg-teal-600' 
               : 'bg-[#e08272] hover:bg-[#d07161]'
@@ -400,10 +407,11 @@ const App = () => {
 
     {/* NÚT XEM THÊM */}
     {visibleCount < 50 && (
-      <div className="flex justify-center mt-10">
+      <div className="flex justify-center mt-20">
+        <br/>
         <button 
           onClick={handleShowMore}
-          className="px-8 py-3 bg-[#e08272] hover:bg-[#d07161] text-white font-medium rounded-full shadow transition-all duration-200"
+          className="px-8 py-3 bg-[#e08272] hover:bg-[#d07161] text-white uppercase font-bold tex-base rounded-full shadow transition-all duration-200"
         >
           Xem thêm sản phẩm
         </button>
